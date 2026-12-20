@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velox Travels — 3D Animated Bus, Car &amp; Tour Booking</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">V</span>
+        <span>Velox<strong>Travels</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#routes">Routes</a>
+        <a href="#live-gifs">3D Showcase</a>
+        <a href="#packages">Packages</a>
+        <a href="#offers">Offers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="user-badge" id="userBadge" hidden>
+          <span class="user-dot"></span>
+          <span id="userName">Traveler</span>
+          <button type="button" class="logout-btn" id="logoutBtn" title="Sign out">Exit</button>
+        </div>
+        <a href="login.html" class="nav-login-btn" id="loginLink">🚗 Car-Door Login</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3D Animated Hero Section -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/gifs/highway-cruise.gif" alt="Animated 3D highway light trails" class="hero-gif" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <span class="pill-tag">⚡ NEXT-GEN 3D TRAVEL PORTAL</span>
+          <h1>Book Smarter.<br />Travel in <span class="gradient-text">3D Motion</span>.</h1>
+          <p class="hero-sub">
+            Express AC sleepers, Volvo multi-axle coaches, luxury highway cars, and curated South &amp; Pan-India getaways—featuring live seat picking and our signature car-door login launch.
+          </p>
+          <div class="hero-ctas">
+            <a href="#routes" class="btn-primary">Explore Live Routes</a>
+            <a href="login.html" class="btn-ghost">Try Car-Door Login →</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>420+</strong><span>Daily Routes</span></div>
+            <div><strong>4.9★</strong><span>Rider Rating</span></div>
+            <div><strong>24/7</strong><span>Live Tracking</span></div>
+          </div>
+        </div>
+
+        <!-- Floating 3D GIF Preview Card -->
+        <div class="hero-preview tilt-card" data-tilt>
+          <div class="preview-header">
+            <span class="live-dot"></span>
+            <span>Interactive Car Login Teaser</span>
+          </div>
+          <img src="assets/gifs/dust-drift.gif" alt="Animated sports car driving right to left kicking up dust" />
+          <div class="preview-footer">
+            <span>Open door → Sign in → Launch left with dust</span>
+            <a href="login.html">Launch ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating redBus-style Search Dock -->
+      <div class="search-dock-wrap container">
+        <form class="search-dock" id="searchForm">
+          <div class="search-field">
+            <label for="fromCity">From</label>
+            <input type="text" id="fromCity" list="cityOptions" placeholder="Chennai" value="Chennai" />
+          </div>
+
+          <button type="button" class="swap-btn" id="swapBtn" title="Swap cities" aria-label="Swap origin and destination">⇄</button>
+
+          <div class="search-field">
+            <label for="toCity">To</label>
+            <input type="text" id="toCity" list="cityOptions" placeholder="Bengaluru" value="" />
+          </div>
+
+          <div class="search-field">
+            <label for="travelDate">Journey Date</label>
+            <input type="date" id="travelDate" />
+          </div>
+
+          <div class="search-field">
+            <label for="serviceType">Ride Type</label>
+            <select id="serviceType">
+              <option value="ALL">All Rides</option>
+              <option value="AC Sleeper">AC Sleeper</option>
+              <option value="Volvo Multi-Axle">Volvo Multi-Axle</option>
+              <option value="Luxury Car">Luxury Car</option>
+            </select>
+          </div>
+
+          <button type="submit" class="search-submit">Search Rides</button>
+        </form>
+        <datalist id="cityOptions"></datalist>
+      </div>
+    </section>
+
+    <!-- Live Routes & Interactive Seat Selection -->
+    <section class="section container" id="routes">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">EXPRESS DEPARTURES</span>
+          <h2>Live Routes &amp; Instant Seat Booking</h2>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="ALL">All</button>
+          <button type="button" class="filter-pill" data-filter="AC Sleeper">AC Sleeper</button>
+          <button type="button" class="filter-pill" data-filter="Volvo Multi-Axle">Volvo Multi-Axle</button>
+          <button type="button" class="filter-pill" data-filter="Luxury Car">Luxury Car</button>
+        </div>
+      </div>
+
+      <div class="routes-grid" id="routesGrid"></div>
+    </section>
+
+    <!-- Live Animated GIFs & 3D Showcase -->
+    <section class="section showcase-band" id="live-gifs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">LIVE ANIMATED SHOWCASE</span>
+            <h2>Built for Smooth Motion &amp; Visual Depth</h2>
+          </div>
+        </div>
+
+        <div class="gif-grid">
+          <article class="gif-card tilt-card" data-tilt>
+            <img src="assets/gifs/sleeper-coach.gif" alt="Luxury AC sleeper coach animated loop" />
+            <div class="gif-body">
+              <span class="tag">FLEET</span>
+              <h3>Volvo AC Sleeper Fleet</h3>
+              <p>Plush reclining berths, personal charging pods, ambient mood lighting, and real-time highway GPS.</p>
+            </div>
+          </article>
+
+          <article class="gif-card tilt-card" data-tilt>
+            <img src="assets/gifs/india-routes.gif" alt="Animated India route network radar map" />
+            <div class="gif-body">
+              <span class="tag amber">NETWORK</span>
+              <h3>Live Pan-India Hub Radar</h3>
+              <p>Connected express corridors linking Chennai, Bengaluru, Madurai, Goa, Hyderabad, Mumbai, Jaipur, and Delhi.</p>
+            </div>
+          </article>
+
+          <article class="gif-card tilt-card" data-tilt>
+            <img src="assets/gifs/dust-drift.gif" alt="Car driving right to left kicking up dust clouds" />
+            <div class="gif-body">
+              <span class="tag">SIGNATURE UI</span>
+              <h3>Car-Door Login Launch</h3>
+              <p>Interactive 3D door swing reveals credentials; submitting launches the car right-to-left with canvas dust clouds.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Tracking Strip -->
+    <section class="section container">
+      <div class="tracker-card">
+        <div class="tracker-info">
+          <span class="live-dot"></span>
+          <div>
+            <h3>Live Bus Radar — Chennai → Bengaluru Express</h3>
+            <p>Currently crossing Vellore Bypass • Estimated arrival 4h 12m • On Time</p>
+          </div>
+        </div>
+        <div class="tracker-bar">
+          <div class="tracker-progress">
+            <span class="tracker-bus">🚌</span>
+          </div>
+        </div>
+        <div class="tracker-stops">
+          <span>Chennai (CMBT)</span>
+          <span>Kanchipuram</span>
+          <span>Vellore</span>
+          <span>Hosur</span>
+          <span>Bengaluru</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Tilt Destination Packages -->
+    <section class="section container" id="packages">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CURATED GETAWAYS</span>
+          <h2>Popular Weekend &amp; Holiday Packages</h2>
+        </div>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </section>
+
+    <!-- Promo Offers -->
+    <section class="section container" id="offers">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">EXCLUSIVE DEALS</span>
+          <h2>Save More on Your Next Ride</h2>
+        </div>
+      </div>
+      <div class="offers-grid" id="offersGrid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand-badge">V</span>
+          <span>Velox<strong>Travels</strong></span>
+        </a>
+        <p class="footer-copy">Modern 3D animated travel agency portal ready for GitHub Pages deployment.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#routes">Express Routes</a>
+        <a href="#packages">Tour Packages</a>
+        <a href="login.html">Car-Door Login</a>
+      </div>
+      <p class="footer-note">© 2026 Velox Travels. Demo booking interface with interactive animations.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive 3D Seat Picker Modal -->
+  <div class="modal-backdrop" id="seatModal" aria-hidden="true">
+    <div class="seat-modal">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">3D BERTH SELECTOR</span>
+          <h3 id="modalRouteTitle">Chennai → Bengaluru</h3>
+          <p id="modalOperatorMeta" class="muted-text"></p>
+        </div>
+        <button type="button" class="close-modal" id="closeModal" aria-label="Close seat selector">✕</button>
+      </div>
+
+      <div class="deck-tabs">
+        <button type="button" class="deck-tab active" data-deck="lower">Lower Deck</button>
+        <button type="button" class="deck-tab" data-deck="upper">Upper Deck</button>
+      </div>
+
+      <div class="legend">
+        <span><i class="lg avail"></i> Available</span>
+        <span><i class="lg sel"></i> Selected</span>
+        <span><i class="lg booked"></i> Booked</span>
+      </div>
+
+      <div class="bus-layout" id="busLayout"></div>
+
+      <div class="modal-footer">
+        <div>
+          <span class="muted-text">Selected: <strong id="selectedSeatsLabel">None</strong></span>
+          <div class="total-fare">₹<span id="totalFare">0</span></div>
+        </div>
+        <button type="button" class="btn-primary" id="confirmBookingBtn">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

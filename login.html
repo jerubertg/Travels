@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velox Travels — Interactive Car Door Login</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="scene" id="scene">
+    <!-- Sky, Sun, Stars, Mountains -->
+    <div class="sky">
+      <div class="stars" id="stars"></div>
+      <div class="sun-orb"></div>
+      <div class="mountain-layer layer-far"></div>
+      <div class="mountain-layer layer-near"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="login-topbar">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">V</span>
+        <span>Velox<strong>Travels</strong></span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="chip-btn" id="soundToggle" aria-label="Toggle engine sound">
+          🔊 Sound On
+        </button>
+        <a href="index.html" class="chip-btn ghost">Back to Home →</a>
+      </div>
+    </header>
+
+    <!-- Instruction Banner -->
+    <div class="stage-prompt" id="stagePrompt">
+      <p class="eyebrow">DRIVER ACCESS PORTAL</p>
+      <h1 id="stageHeadline">Click the Car Door to Unlock &amp; Sign In</h1>
+      <p class="subline" id="stageSubline">Open the 3D cabin door, enter your credentials, and launch across the highway.</p>
+    </div>
+
+    <!-- Road & Dust Particle Canvas -->
+    <div class="road">
+      <div class="road-shoulder"></div>
+      <div class="road-dashes"></div>
+      <div class="dust-glow"></div>
+    </div>
+    <canvas id="dustCanvas"></canvas>
+
+    <!-- Car + 3D Hinged Door + Cabin Login Assembly -->
+    <div class="car-rig" id="carRig" aria-label="Interactive login car">
+      <!-- Headlight Beam pointing LEFT -->
+      <div class="headlight-beam" id="headlightBeam"></div>
+      <!-- Ground Shadow -->
+      <div class="car-shadow"></div>
+
+      <!-- Car Chassis (Facing Left) -->
+      <div class="car-body">
+        <!-- Rear Exhaust Spark/Flame -->
+        <div class="exhaust-puff" id="exhaustPuff"></div>
+
+        <!-- Rear Spoiler -->
+        <div class="spoiler"></div>
+
+        <!-- Roof & Glasshouse Silhouette -->
+        <div class="cabin-shell">
+          <!-- Glowing Interior Cabin (Visible when door opens) -->
+          <div class="cabin-interior" id="cabinInterior">
+            <div class="steering-wheel"></div>
+            <div class="seat-back"></div>
+            <div class="cabin-light"></div>
+          </div>
+
+          <!-- Hinged 3D Car Door -->
+          <div class="car-door" id="carDoor" role="button" tabindex="0" aria-expanded="false" aria-label="Open car door to sign in">
+            <div class="door-glass"></div>
+            <div class="door-trim"></div>
+            <button type="button" class="door-handle" id="doorHandle" aria-label="Pull car door handle">
+              <span class="handle-pulse"></span>
+            </button>
+            <div class="door-label">OPEN DOOR</div>
+          </div>
+
+          <!-- Rear Quarter Window -->
+          <div class="rear-window"></div>
+        </div>
+
+        <!-- Lower Sculpted Body -->
+        <div class="lower-body">
+          <div class="hood-crease"></div>
+          <div class="side-skirt"></div>
+          <div class="headlight"></div>
+          <div class="taillight"></div>
+        </div>
+
+        <!-- Alloy Wheels (Spin on drive-off) -->
+        <div class="wheel wheel-front" id="wheelFront">
+          <div class="rim">
+            <span class="spoke s1"></span>
+            <span class="spoke s2"></span>
+            <span class="spoke s3"></span>
+            <span class="hub"></span>
+          </div>
+        </div>
+        <div class="wheel wheel-rear" id="wheelRear">
+          <div class="rim">
+            <span class="spoke s1"></span>
+            <span class="spoke s2"></span>
+            <span class="spoke s3"></span>
+            <span class="hub"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credential Entry Panel (Reveals when door opens) -->
+      <form class="login-card" id="loginForm" autocomplete="off" novalidate>
+        <div class="card-header">
+          <div>
+            <span class="status-dot"></span>
+            <span class="card-tag">CABIN UNLOCKED</span>
+          </div>
+          <button type="button" class="close-door-btn" id="closeDoorBtn" title="Close Door">✕</button>
+        </div>
+        <h2>Driver Sign In</h2>
+        <p class="card-hint">Use any credentials or tap <strong>Demo Fill</strong> to launch.</p>
+
+        <label class="field">
+          <span>User ID / Email</span>
+          <input type="text" id="userId" name="userId" placeholder="rider@veloxtravels.in" required />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+          </div>
+        </label>
+
+        <div class="form-row">
+          <label class="remember">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Keep me signed in</span>
+          </label>
+          <button type="button" class="demo-fill-btn" id="demoFillBtn">Demo Fill</button>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <button type="submit" class="launch-btn" id="launchBtn">
+          <span>Start Engine &amp; Login</span>
+          <span class="btn-arrow">←</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Bottom Quick Trigger -->
+    <div class="bottom-cta" id="bottomCta">
+      <button type="button" class="open-cta-btn" id="openCtaBtn">
+        🚪 Open Car Door to Login
+      </button>
+    </div>
+
+    <!-- Drive-Off Transition Overlay -->
+    <div class="launch-overlay" id="launchOverlay">
+      <div class="launch-badge">
+        <span class="speed-icon">⚡</span>
+        <h2 id="welcomeText">Ignition Successful!</h2>
+        <p>Launching your Velox Travels dashboard…</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "velox-travels",
+  "version": "1.0.0",
+  "description": "Pro-level 3D animated travel agency website with live GIFs and interactive car-door login experience.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "dev": "npx serve ."
+  },
+  "keywords": ["travel", "bus-booking", "3d-animation", "canvas", "github-pages"],
+  "license": "MIT"
+}
